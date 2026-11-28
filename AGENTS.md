@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application structure
+- Keep mock social data and session-only state in src/features/hangouts; no persistence or live AI is implied by the prototype.
+- Use separate content routes with a shared root shell and provider so navigation preserves prototype interactions.
+- Keep the semantic dark design tokens and responsive feature styles in src/styles.css for consistent mobile-first presentation.

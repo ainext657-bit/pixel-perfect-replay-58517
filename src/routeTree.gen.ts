@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AiCharactersRouteImport } from './routes/ai-characters'
+import { Route as AvatarStudioRouteImport } from './routes/avatar-studio'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as ChatsIndexRouteImport } from './routes/chats.index'
+import { Route as ChatsConversationIdRouteImport } from './routes/chats.$conversationId'
+import { Route as HangoutsIndexRouteImport } from './routes/hangouts.index'
+import { Route as HangoutsRoomIdRouteImport } from './routes/hangouts.$roomId'
+import { Route as ProfileUserIdRouteImport } from './routes/profile_.$userId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiCharactersRoute = AiCharactersRouteImport.update({
+  id: '/ai-characters',
+  path: '/ai-characters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AvatarStudioRoute = AvatarStudioRouteImport.update({
+  id: '/avatar-studio',
+  path: '/avatar-studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatsIndexRoute = ChatsIndexRouteImport.update({
+  id: '/chats/',
+  path: '/chats/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatsConversationIdRoute = ChatsConversationIdRouteImport.update({
+  id: '/chats/$conversationId',
+  path: '/chats/$conversationId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HangoutsIndexRoute = HangoutsIndexRouteImport.update({
+  id: '/hangouts/',
+  path: '/hangouts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HangoutsRoomIdRoute = HangoutsRoomIdRouteImport.update({
+  id: '/hangouts/$roomId',
+  path: '/hangouts/$roomId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileUserIdRoute = ProfileUserIdRouteImport.update({
+  id: '/profile_/$userId',
+  path: '/profile/$userId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ai-characters': typeof AiCharactersRoute
+  '/avatar-studio': typeof AvatarStudioRoute
+  '/profile': typeof ProfileRoute
+  '/chats/$conversationId': typeof ChatsConversationIdRoute
+  '/hangouts/$roomId': typeof HangoutsRoomIdRoute
+  '/profile/$userId': typeof ProfileUserIdRoute
+  '/chats/': typeof ChatsIndexRoute
+  '/hangouts/': typeof HangoutsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ai-characters': typeof AiCharactersRoute
+  '/avatar-studio': typeof AvatarStudioRoute
+  '/profile': typeof ProfileRoute
+  '/chats/$conversationId': typeof ChatsConversationIdRoute
+  '/hangouts/$roomId': typeof HangoutsRoomIdRoute
+  '/profile/$userId': typeof ProfileUserIdRoute
+  '/chats': typeof ChatsIndexRoute
+  '/hangouts': typeof HangoutsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ai-characters': typeof AiCharactersRoute
+  '/avatar-studio': typeof AvatarStudioRoute
+  '/profile': typeof ProfileRoute
+  '/chats/$conversationId': typeof ChatsConversationIdRoute
+  '/hangouts/$roomId': typeof HangoutsRoomIdRoute
+  '/profile_/$userId': typeof ProfileUserIdRoute
+  '/chats/': typeof ChatsIndexRoute
+  '/hangouts/': typeof HangoutsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/ai-characters'
+    | '/avatar-studio'
+    | '/profile'
+    | '/chats/$conversationId'
+    | '/hangouts/$roomId'
+    | '/profile/$userId'
+    | '/chats/'
+    | '/hangouts/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/ai-characters'
+    | '/avatar-studio'
+    | '/profile'
+    | '/chats/$conversationId'
+    | '/hangouts/$roomId'
+    | '/profile/$userId'
+    | '/chats'
+    | '/hangouts'
+  id:
+    | '__root__'
+    | '/'
+    | '/ai-characters'
+    | '/avatar-studio'
+    | '/profile'
+    | '/chats/$conversationId'
+    | '/hangouts/$roomId'
+    | '/profile_/$userId'
+    | '/chats/'
+    | '/hangouts/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AiCharactersRoute: typeof AiCharactersRoute
+  AvatarStudioRoute: typeof AvatarStudioRoute
+  ProfileRoute: typeof ProfileRoute
+  ChatsConversationIdRoute: typeof ChatsConversationIdRoute
+  HangoutsRoomIdRoute: typeof HangoutsRoomIdRoute
+  ProfileUserIdRoute: typeof ProfileUserIdRoute
+  ChatsIndexRoute: typeof ChatsIndexRoute
+  HangoutsIndexRoute: typeof HangoutsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-characters': {
+      id: '/ai-characters'
+      path: '/ai-characters'
+      fullPath: '/ai-characters'
+      preLoaderRoute: typeof AiCharactersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/avatar-studio': {
+      id: '/avatar-studio'
+      path: '/avatar-studio'
+      fullPath: '/avatar-studio'
+      preLoaderRoute: typeof AvatarStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chats/': {
+      id: '/chats/'
+      path: '/chats'
+      fullPath: '/chats/'
+      preLoaderRoute: typeof ChatsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chats/$conversationId': {
+      id: '/chats/$conversationId'
+      path: '/chats/$conversationId'
+      fullPath: '/chats/$conversationId'
+      preLoaderRoute: typeof ChatsConversationIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hangouts/': {
+      id: '/hangouts/'
+      path: '/hangouts'
+      fullPath: '/hangouts/'
+      preLoaderRoute: typeof HangoutsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hangouts/$roomId': {
+      id: '/hangouts/$roomId'
+      path: '/hangouts/$roomId'
+      fullPath: '/hangouts/$roomId'
+      preLoaderRoute: typeof HangoutsRoomIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile_/$userId': {
+      id: '/profile_/$userId'
+      path: '/profile/$userId'
+      fullPath: '/profile/$userId'
+      preLoaderRoute: typeof ProfileUserIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AiCharactersRoute: AiCharactersRoute,
+  AvatarStudioRoute: AvatarStudioRoute,
+  ProfileRoute: ProfileRoute,
+  ChatsConversationIdRoute: ChatsConversationIdRoute,
+  HangoutsRoomIdRoute: HangoutsRoomIdRoute,
+  ProfileUserIdRoute: ProfileUserIdRoute,
+  ChatsIndexRoute: ChatsIndexRoute,
+  HangoutsIndexRoute: HangoutsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
